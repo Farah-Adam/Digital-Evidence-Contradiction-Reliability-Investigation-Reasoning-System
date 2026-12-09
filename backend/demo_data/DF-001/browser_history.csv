@@ -1,0 +1,3 @@
+record_id,time,event_type,url,target,browser
+BR-01,2026-03-14 09:58,file_download,https://mail.example.test/attachments/8812,Confidential-Merger-Plan.pdf,Edge
+BR-02,2026-03-14 10:21,page_visit,https://files.example.test/board,,Edge

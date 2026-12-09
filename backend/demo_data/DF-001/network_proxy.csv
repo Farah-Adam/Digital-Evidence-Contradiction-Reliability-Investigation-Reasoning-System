@@ -1,0 +1,5 @@
+record_id,timestamp,event_type,session_id,source_ip,target,request_id,proxy_node
+NW-01,2026-03-14T08:59:10Z,connection,S-1001,198.51.100.23,files.example.test,,px-2
+NW-02,2026-03-14T09:12:41Z,file_download,S-1001,198.51.100.23,https://files.example.test/legal/Confidential-Merger-Plan.pdf,C-200,px-2
+NW-03,,connection,S-1001,198.51.100.23,files.example.test,,px-2
+NW-04,2026-03-14T09:14:00Z,connection,S-1001,198.51.100.77,files.example.test,,px-3

@@ -1,0 +1,5 @@
+record_id,timestamp,event_type,user,session_id,source_ip,request_id,method
+AU-01,2026-03-14T08:55:03+01:00,login_failure,j.doe@example.test,,203.0.113.50,,password
+AU-02,2026-03-14T09:59:57+01:00,login_success,J.Doe@Example.test,S-1001,198.51.100.23,C-100,password+otp
+AU-03,2026-03-14T10:39:30+01:00,logout,j.doe@example.test,S-1001,198.51.100.23,,
+AU-04,2026-03-14T12:00:10+01:00,login_success,j.doe@example.test,S-2002,203.0.113.9,,password+otp

@@ -1,0 +1,72 @@
+# DCRIS development stack: PostgreSQL + FastAPI backend + Vite frontend.
+# All published ports bind to 127.0.0.1 only - nothing is exposed to the network.
+#
+#   cp .env.example .env    (then edit POSTGRES_PASSWORD)
+#   docker compose up --build
+
+name: dcris
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DCRIS_ENVIRONMENT: ${DCRIS_ENVIRONMENT:-development}
+      DCRIS_DEBUG: ${DCRIS_DEBUG:-false}
+      DCRIS_LOG_LEVEL: ${DCRIS_LOG_LEVEL:-INFO}
+      DCRIS_CORS_ORIGINS: ${DCRIS_CORS_ORIGINS:-http://localhost:5173}
+      DCRIS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DCRIS_STORAGE_ROOT: /data/storage
+      DCRIS_SESSION_TTL_MINUTES: ${DCRIS_SESSION_TTL_MINUTES:-480}
+      DCRIS_LOGIN_MAX_FAILURES: ${DCRIS_LOGIN_MAX_FAILURES:-10}
+      DCRIS_LOGIN_FAILURE_WINDOW_SECONDS: ${DCRIS_LOGIN_FAILURE_WINDOW_SECONDS:-900}
+      DCRIS_MAX_UPLOAD_BYTES: ${DCRIS_MAX_UPLOAD_BYTES:-10485760}
+      # File-change events do not cross Windows/OneDrive bind mounts; poll instead.
+      WATCHFILES_FORCE_POLLING: "true"
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+      # Evidence storage is a private named volume: never bind-mounted into the frontend
+      # and never served as static content.
+      - evidence_storage:/data/storage
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_DEV_HOST: 0.0.0.0
+      VITE_API_PROXY_TARGET: http://backend:8000
+      VITE_USE_POLLING: "true"
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      # Keep the container's Linux node_modules; do not use the host's Windows copy.
+      - /app/node_modules
+
+volumes:
+  postgres_data:
+  evidence_storage:

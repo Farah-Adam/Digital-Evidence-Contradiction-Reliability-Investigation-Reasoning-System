@@ -1,0 +1,59 @@
+{
+  "scenario": "DF-001",
+  "synthetic": true,
+  "investigation": {
+    "title": "DF-001 Suspected Confidential File Exfiltration (SYNTHETIC DEMO)",
+    "investigation_type": "data_exfiltration",
+    "priority": "high",
+    "description": "SYNTHETIC DEMO CASE. All people, accounts, devices and addresses are fictional.\nScope: determine whether Confidential-Merger-Plan.pdf was obtained from the cloud file service and copied to removable media on 2026-03-14, and by which account.\nQuestions: (1) Which account sessions accessed the file? (2) Was the file copied to USB storage, and when? (3) Do the sources agree on the order of events?"
+  },
+  "evidence": [
+    {"file": "cloud_audit.json", "source_type": "cloud_audit", "utc_offset": null, "clock_uncertainty_seconds": 1,
+     "description": "Cloud file-service audit log (JSON export).",
+     "provenance_notes": "Exported by the cloud tenant administrator via the admin console on 2026-03-16 and handed over on encrypted media; export request ticket SYN-4411."},
+    {"file": "auth_log.csv", "source_type": "authentication_log", "utc_offset": null, "clock_uncertainty_seconds": 2,
+     "description": "Identity provider sign-in log.",
+     "provenance_notes": "Exported by the IdP administrator on 2026-03-16."},
+    {"file": "endpoint.txt", "source_type": "endpoint_log", "utc_offset": "+01:00", "clock_uncertainty_seconds": 30,
+     "description": "Endpoint agent file and USB activity from LAPTOP-17.",
+     "provenance_notes": "Collected from the EDR console. Agent records local wall-clock time without offset; device timezone (UTC+01:00) taken from the asset inventory. Clock accuracy of +/-30 s from the agent's last NTP sync report."},
+    {"file": "browser_history.csv", "source_type": "browser_history", "utc_offset": null, "clock_uncertainty_seconds": null,
+     "description": "Browser download history extracted from LAPTOP-17 (minute precision).",
+     "provenance_notes": "Extracted with a third-party tool; the tool's timezone handling is not documented."},
+    {"file": "network_proxy.csv", "source_type": "network_log", "utc_offset": null, "clock_uncertainty_seconds": 120,
+     "description": "Web proxy log (incomplete).",
+     "provenance_notes": "Partial export: the proxy dropped records between 09:15 and 09:45 UTC (log rotation failure). Proxy NTP was misconfigured; drift of up to 2 minutes observed."},
+    {"file": "cloud_audit_export.csv", "source_type": "cloud_audit", "utc_offset": null, "clock_uncertainty_seconds": 1,
+     "description": "CSV export of the same cloud audit log, produced later by IT.",
+     "provenance_notes": "Derived by IT from the cloud audit log; not an independent source."}
+  ],
+  "relationships": [
+    {"source": "cloud_audit_export.csv", "related": "cloud_audit.json", "relationship_type": "derived_from",
+     "rationale": "IT produced this CSV from the same cloud audit log; it repeats the same records."}
+  ],
+  "hypotheses": [
+    {"key": "H1", "title": "The j.doe account was used to download Confidential-Merger-Plan.pdf from the cloud file service",
+     "description": "Cloud audit, its CSV export and the proxy record a download of the file in session S-1001.",
+     "alternative_explanations": "Another person used the j.doe session or credentials: the same session S-1001 also records the account a.smith.",
+     "links": [
+       {"role": "supporting", "record": "CA-03", "rationale": "Cloud audit download record for the file in session S-1001."},
+       {"role": "supporting", "record": "CAX-03", "rationale": "Same download in the CSV export (derived from the cloud audit)."},
+       {"role": "supporting", "record": "NW-02", "rationale": "Proxy shows the download request (no account recorded)."},
+       {"role": "limiting", "record": "EP-02", "rationale": "The endpoint copy is recorded before the download, so the copied file may have a different origin."},
+       {"role": "contextual", "record": "AU-02", "rationale": "Session S-1001 authentication."}
+     ]},
+    {"key": "H2", "title": "The file was copied to USB storage on LAPTOP-17",
+     "description": "Endpoint agent records a copy to drive E: after a USB device was connected.",
+     "alternative_explanations": "Drive E: is not the USB device (e.g. a network drive mapped as E:).",
+     "links": [
+       {"role": "supporting", "record": "EP-02", "rationale": "Endpoint file copy of the file to E:."},
+       {"role": "contextual", "record": "EP-01", "rationale": "USB device connected two minutes earlier."}
+     ]},
+    {"key": "H3", "title": "The file was emailed to an external recipient",
+     "description": "Lead from the initial report; no supporting record yet.",
+     "alternative_explanations": "The browser download from webmail may be an incoming attachment, not an outgoing email.",
+     "links": [
+       {"role": "contextual", "record": "BR-01", "rationale": "Browser downloaded a file of the same name from webmail; timezone unknown."}
+     ]}
+  ]
+}

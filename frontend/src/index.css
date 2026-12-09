@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/*
+ * DCRIS theme — soft, warm, professional forensic UI.
+ *
+ * Rules:
+ *  - Status is never communicated by colour alone: always pair with a text label
+ *    and an icon (see components/StatusBadge.tsx).
+ *  - The `kind-*` tokens separate original evidence, automated candidates,
+ *    investigator hypotheses, and investigator conclusions.
+ *  - No web fonts loaded (works offline in a lab); system fonts only.
+ */
+@theme {
+  --font-sans: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Surfaces — warm gray, balanced (not stark white). */
+  --color-surface-0: #eef0f4;
+  --color-surface-1: #f7f8fa;
+  --color-surface-2: #e8eaef;
+  --color-surface-3: #dde0e6;
+  --color-line: #d4d8e0;
+  --color-line-strong: #bfc4cf;
+
+  /* Text — readable, good contrast on the warm surfaces. */
+  --color-ink: #1a1f2e;
+  --color-ink-muted: #4a5468;
+  --color-ink-faint: #6e7a8e;
+
+  /* Intent colours. */
+  --color-primary: #2563eb;
+  --color-primary-strong: #1d4ed8;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-critical: #dc2626;
+  --color-neutral: #6b7280;
+
+  /* Information-category colours. */
+  --color-kind-evidence: #2563eb;
+  --color-kind-automated: #7c3aed;
+  --color-kind-hypothesis: #b45309;
+  --color-kind-conclusion: #15803d;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-0 text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background-color: #2563eb;
+    color: white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  code,
+  kbd,
+  samp {
+    @apply font-mono;
+  }
+
+  /* Thin scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #bfc4cf transparent;
+  }
+}

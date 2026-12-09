@@ -1,0 +1,694 @@
+{
+  "scenario": "DF-001",
+  "synthetic": true,
+  "evidence_items": 6,
+  "normalized_events": 23,
+  "finding_candidates_by_type": {
+    "temporal_ordering_indeterminate": 4,
+    "temporal_ordering_conflict": 3,
+    "attribute_conflict": 1,
+    "evidence_dependency": 1
+  },
+  "contradiction_detection": {
+    "dcris": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 54,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "baseline": {
+      "tp": 4,
+      "fp": 8,
+      "fn": 0,
+      "tn": 46,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "false_positive_rate": 0.14814814814814814
+    }
+  },
+  "temporal": {
+    "pairs": 50,
+    "expected_pairs": 50,
+    "ground_truth_labels_not_enumerated": [],
+    "truth_distribution": {
+      "consistent": 38,
+      "indeterminate": 4,
+      "not_comparable": 5,
+      "conflict": 3
+    },
+    "dcris_distribution": {
+      "consistent": 38,
+      "indeterminate": 4,
+      "not_comparable": 5,
+      "conflict": 3
+    },
+    "baseline_distribution": {
+      "consistent": 38,
+      "conflict": 7,
+      "not_comparable": 5
+    },
+    "classification_accuracy": {
+      "dcris": 1.0,
+      "baseline": 0.92
+    },
+    "conflict_detection": {
+      "dcris": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "baseline": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 0,
+        "tn": 43,
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6,
+        "false_positive_rate": 0.0851063829787234
+      }
+    },
+    "rows": [
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "CA-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "CA-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "CA-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "NW-01",
+        "truth": "indeterminate",
+        "dcris": "indeterminate",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "NW-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "NW-03",
+        "truth": "not_comparable",
+        "dcris": "not_comparable",
+        "baseline": "not_comparable"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "NW-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "CAX-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CA-01",
+        "then": "CAX-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "CA-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "CA-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "CA-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "NW-01",
+        "truth": "indeterminate",
+        "dcris": "indeterminate",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "NW-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "NW-03",
+        "truth": "not_comparable",
+        "dcris": "not_comparable",
+        "baseline": "not_comparable"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "NW-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "CAX-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "AU-02",
+        "then": "CAX-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "CA-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "CA-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "CA-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "NW-01",
+        "truth": "indeterminate",
+        "dcris": "indeterminate",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "NW-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "NW-03",
+        "truth": "not_comparable",
+        "dcris": "not_comparable",
+        "baseline": "not_comparable"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "NW-04",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "CAX-02",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-login-precedes-activity",
+        "first": "CAX-01",
+        "then": "CAX-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-02",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-02",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-03",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-03",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-04",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CA-04",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-01",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-01",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-02",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-02",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-03",
+        "then": "CA-05",
+        "truth": "not_comparable",
+        "dcris": "not_comparable",
+        "baseline": "not_comparable"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-03",
+        "then": "AU-03",
+        "truth": "not_comparable",
+        "dcris": "not_comparable",
+        "baseline": "not_comparable"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-04",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "NW-04",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CAX-02",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CAX-02",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CAX-03",
+        "then": "CA-05",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.session-activity-precedes-logout",
+        "first": "CAX-03",
+        "then": "AU-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.download-precedes-local-copy",
+        "first": "CA-04",
+        "then": "EP-03",
+        "truth": "consistent",
+        "dcris": "consistent",
+        "baseline": "consistent"
+      },
+      {
+        "constraint": "R1.download-precedes-local-copy",
+        "first": "CA-03",
+        "then": "EP-02",
+        "truth": "conflict",
+        "dcris": "conflict",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.download-precedes-local-copy",
+        "first": "BR-01",
+        "then": "EP-02",
+        "truth": "indeterminate",
+        "dcris": "indeterminate",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.download-precedes-local-copy",
+        "first": "NW-02",
+        "then": "EP-02",
+        "truth": "conflict",
+        "dcris": "conflict",
+        "baseline": "conflict"
+      },
+      {
+        "constraint": "R1.download-precedes-local-copy",
+        "first": "CAX-03",
+        "then": "EP-02",
+        "truth": "conflict",
+        "dcris": "conflict",
+        "baseline": "conflict"
+      }
+    ]
+  },
+  "uncertain_timestamps": {
+    "ground_truth_indeterminate_pairs": 4,
+    "dcris_reported_indeterminate": 4,
+    "dcris_false_conflicts": 0,
+    "baseline_false_conflicts": 4,
+    "baseline_can_express_indeterminate": false
+  },
+  "attribute": {
+    "units": 8,
+    "dcris": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "baseline": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "tn": 3,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337,
+      "false_positive_rate": 0.5714285714285714
+    },
+    "rows": [
+      {
+        "key": "correlation_id",
+        "value": "C-100",
+        "attribute": "actor",
+        "distinct_raw_values": [
+          "J.Doe@Example.test",
+          "j.doe@example.test"
+        ],
+        "distinct_normalized": [
+          "j.doe@example.test"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": true
+      },
+      {
+        "key": "correlation_id",
+        "value": "C-100",
+        "attribute": "source_ip",
+        "distinct_raw_values": [
+          "198.51.100.23"
+        ],
+        "distinct_normalized": [
+          "198.51.100.23"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": false
+      },
+      {
+        "key": "correlation_id",
+        "value": "C-200",
+        "attribute": "actor",
+        "distinct_raw_values": [
+          "j.doe@example.test"
+        ],
+        "distinct_normalized": [
+          "j.doe@example.test"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": false
+      },
+      {
+        "key": "correlation_id",
+        "value": "C-200",
+        "attribute": "source_ip",
+        "distinct_raw_values": [
+          "198.51.100.23"
+        ],
+        "distinct_normalized": [
+          "198.51.100.23"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": false
+      },
+      {
+        "key": "correlation_id",
+        "value": "C-200",
+        "attribute": "target",
+        "distinct_raw_values": [
+          "/legal/Confidential-Merger-Plan.pdf",
+          "https://files.example.test/legal/Confidential-Merger-Plan.pdf"
+        ],
+        "distinct_normalized": [
+          "confidential-merger-plan.pdf"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": true
+      },
+      {
+        "key": "session_id",
+        "value": "S-1001",
+        "attribute": "actor",
+        "distinct_raw_values": [
+          "J.Doe@Example.test",
+          "a.smith@example.test",
+          "j.doe@example.test"
+        ],
+        "distinct_normalized": [
+          "a.smith@example.test",
+          "j.doe@example.test"
+        ],
+        "truth": true,
+        "dcris": true,
+        "baseline": true
+      },
+      {
+        "key": "session_id",
+        "value": "S-1001",
+        "attribute": "source_ip",
+        "distinct_raw_values": [
+          "198.51.100.23",
+          "198.51.100.77"
+        ],
+        "distinct_normalized": [
+          "198.51.100.23",
+          "198.51.100.77"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": true
+      },
+      {
+        "key": "session_id",
+        "value": "S-1001",
+        "attribute": "target",
+        "distinct_raw_values": [
+          "/board/Board-Minutes.docx",
+          "/finance/Q3-Financials.xlsx",
+          "/legal/Confidential-Merger-Plan.pdf",
+          "files.example.test",
+          "https://files.example.test/legal/Confidential-Merger-Plan.pdf"
+        ],
+        "distinct_normalized": [
+          "board-minutes.docx",
+          "confidential-merger-plan.pdf",
+          "files.example.test",
+          "q3-financials.xlsx"
+        ],
+        "truth": false,
+        "dcris": false,
+        "baseline": true
+      }
+    ]
+  },
+  "dependency_awareness": {
+    "r3_warnings": 1,
+    "expected_r3_warnings": 1,
+    "conflicts_involving_derived_export": 1,
+    "of_which_flag_dependency_in_limitations": 1,
+    "hypotheses": {
+      "H1": {
+        "supporting_items": 3,
+        "independent_sources": 2,
+        "naive_source_count": 3,
+        "expected": {
+          "supporting_items": 3,
+          "independent_sources": 2,
+          "naive_source_count": 3
+        }
+      },
+      "H2": {
+        "supporting_items": 1,
+        "independent_sources": 1,
+        "naive_source_count": 1,
+        "expected": {
+          "supporting_items": 1,
+          "independent_sources": 1,
+          "naive_source_count": 1
+        }
+      },
+      "H3": {
+        "supporting_items": 0,
+        "independent_sources": 0,
+        "naive_source_count": 0,
+        "expected": {
+          "supporting_items": 0,
+          "independent_sources": 0,
+          "naive_source_count": 0,
+          "expected_r4": true
+        }
+      }
+    },
+    "hypothesis_independence_correct": true
+  },
+  "traceability": {
+    "findings": 9,
+    "fully_traceable": 9,
+    "rate": 1.0,
+    "events": 23,
+    "events_with_source_reference": 23
+  },
+  "not_evaluated": {
+    "investigator_workflow_usability": "Not evaluated: no user study was conducted.",
+    "independent_manual_review": "Ground truth was labelled by the scenario author; no second, independent reviewer, so inter-rater agreement was not measured.",
+    "generalisation": "One synthetic scenario only; results do not generalise to real cases."
+  }
+}

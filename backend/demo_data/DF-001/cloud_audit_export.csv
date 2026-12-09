@@ -1,0 +1,4 @@
+record_id,timestamp,event_type,actor,session_id,target,source_ip,request_id
+CAX-01,2026-03-14T08:59:58Z,login_success,j.doe@example.test,S-1001,,198.51.100.23,C-100
+CAX-02,2026-03-14T09:05:12Z,file_view,j.doe@example.test,S-1001,/finance/Q3-Financials.xlsx,198.51.100.23,
+CAX-03,2026-03-14T09:12:40Z,file_download,j.doe@example.test,S-1001,/legal/Confidential-Merger-Plan.pdf,198.51.100.23,C-200

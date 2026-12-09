@@ -1,0 +1,10 @@
+{
+  "_note": "SYNTHETIC DEMO DATA for DCRIS scenario DF-001. All names, accounts and addresses are fictional.",
+  "events": [
+    {"record_id": "CA-01", "timestamp": "2026-03-14T08:59:58Z", "event_type": "login_success", "actor": "j.doe@example.test", "session_id": "S-1001", "source_ip": "198.51.100.23", "request_id": "C-100", "service": "files.example.test"},
+    {"record_id": "CA-02", "timestamp": "2026-03-14T09:05:12Z", "event_type": "file_view", "actor": "j.doe@example.test", "session_id": "S-1001", "target": "/finance/Q3-Financials.xlsx", "source_ip": "198.51.100.23"},
+    {"record_id": "CA-03", "timestamp": "2026-03-14T09:12:40Z", "event_type": "file_download", "actor": "j.doe@example.test", "session_id": "S-1001", "target": "/legal/Confidential-Merger-Plan.pdf", "source_ip": "198.51.100.23", "request_id": "C-200", "bytes": 482113},
+    {"record_id": "CA-04", "timestamp": "2026-03-14T09:20:00Z", "event_type": "file_download", "actor": "a.smith@example.test", "session_id": "S-1001", "target": "/board/Board-Minutes.docx", "source_ip": "198.51.100.23", "request_id": "C-300", "bytes": 90211},
+    {"record_id": "CA-05", "timestamp": "2026-03-14T09:40:05Z", "event_type": "logout", "actor": "j.doe@example.test", "session_id": "S-1001", "source_ip": "198.51.100.23"}
+  ]
+}

@@ -1,0 +1,7 @@
+# SYNTHETIC DEMO DATA - endpoint agent export from LAPTOP-17 (DCRIS scenario DF-001)
+# Agent writes local wall-clock time without an offset.
+2026-03-14 10:03:00 usb_connected record_id=EP-01 device=LAPTOP-17 actor=j.doe usb_serial=SANDISK-4F2A
+2026-03-14 10:05:02 file_copy record_id=EP-02 device=LAPTOP-17 actor=j.doe target="E:\Confidential-Merger-Plan.pdf" bytes=482113
+2026-03-14 10:25:40 file_copy record_id=EP-03 device=LAPTOP-17 actor=j.doe target="E:\board-minutes.docx" bytes=90211
+2026-03-14 10:31:00 file_copy record_id=EP-04 device=LAPTOP-17 actor=j.doe target="E:\Merger-Plan-Notes.txt" bytes=2210
+2026-03-14 10:45:00 usb_removed record_id=EP-05 device=LAPTOP-17 usb_serial=SANDISK-4F2A

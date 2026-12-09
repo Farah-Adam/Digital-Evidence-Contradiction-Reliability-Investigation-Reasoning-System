@@ -1,0 +1,58 @@
+{
+  "scenario": "DF-001",
+  "synthetic": true,
+  "labelled_by": "Scenario author, by hand, from the designed record times (before running DCRIS).",
+  "true_story": [
+    "j.doe received Confidential-Merger-Plan.pdf as a webmail attachment at 08:58 UTC (BR-01, browser records local UTC+01:00 without saying so).",
+    "j.doe signed in to the cloud file service at 08:59:57-58 UTC (AU-02 / CA-01); the proxy (NW-01) logged the first connection at 08:59:10 by its clock, which is 60 s slow (true time 09:00:10).",
+    "j.doe copied the (webmail) file to USB drive E: at 09:05:02 UTC (EP-02), then downloaded it again from the cloud at 09:12:40 UTC (CA-03 / NW-02 / CAX-03).",
+    "A second account, a.smith, appears in the same session S-1001 at 09:20 UTC (CA-04): a genuine attribute contradiction (session token reuse).",
+    "The proxy changed egress address within the session (NW-04, .77): legitimate, not a contradiction."
+  ],
+  "temporal": {
+    "comment": "Pairs are (constraint, expected-first record, expected-then record). Every other pair the three R1 constraints apply to is 'consistent'.",
+    "expected_total_pairs": 50,
+    "conflict": [
+      {"constraint": "R1.download-precedes-local-copy", "first": "CA-03", "then": "EP-02", "truth": "Records establish the copy (09:05:02 +/-31 s) before this download (09:12:40). True: the copied file came from webmail earlier."},
+      {"constraint": "R1.download-precedes-local-copy", "first": "NW-02", "then": "EP-02", "truth": "Same as above, seen by the proxy (+/-120 s still leaves > 5 min)."},
+      {"constraint": "R1.download-precedes-local-copy", "first": "CAX-03", "then": "EP-02", "truth": "Same as above, via the derived CSV export (dependent observation)."}
+    ],
+    "indeterminate": [
+      {"constraint": "R1.session-login-precedes-activity", "first": "CA-01", "then": "NW-01", "truth": "Proxy clock 60 s slow; true order consistent. Uncertainty (+/-120 s) covers it."},
+      {"constraint": "R1.session-login-precedes-activity", "first": "AU-02", "then": "NW-01", "truth": "As above."},
+      {"constraint": "R1.session-login-precedes-activity", "first": "CAX-01", "then": "NW-01", "truth": "As above."},
+      {"constraint": "R1.download-precedes-local-copy", "first": "BR-01", "then": "EP-02", "truth": "Browser time is UTC+01:00 (08:58 UTC): true order consistent, but the timezone and clock are not established."}
+    ],
+    "not_comparable": [
+      {"constraint": "R1.session-login-precedes-activity", "first": "CA-01", "then": "NW-03"},
+      {"constraint": "R1.session-login-precedes-activity", "first": "AU-02", "then": "NW-03"},
+      {"constraint": "R1.session-login-precedes-activity", "first": "CAX-01", "then": "NW-03"},
+      {"constraint": "R1.session-activity-precedes-logout", "first": "NW-03", "then": "CA-05"},
+      {"constraint": "R1.session-activity-precedes-logout", "first": "NW-03", "then": "AU-03"}
+    ]
+  },
+  "attribute": {
+    "comment": "Units are (key type, key value, attribute) for session_id and correlation_id groups with at least two records holding the attribute. Only the units listed here are contradictions.",
+    "conflict": [
+      {"key": "session_id", "value": "S-1001", "attribute": "actor", "truth": "a.smith acted under j.doe's session."}
+    ],
+    "traps": [
+      {"key": "session_id", "value": "S-1001", "attribute": "source_ip", "truth": "Egress IP changed (NAT/proxy node); legitimate."},
+      {"key": "session_id", "value": "S-1001", "attribute": "target", "truth": "A session touches many files; not exclusive."},
+      {"key": "correlation_id", "value": "C-100", "attribute": "actor", "truth": "Same account, different capitalisation."}
+    ]
+  },
+  "dependency": {
+    "relationships": [{"source": "cloud_audit_export.csv", "related": "cloud_audit.json"}],
+    "expected_r3_warnings": 1,
+    "hypotheses": {
+      "H1": {"supporting_items": 3, "independent_sources": 2, "naive_source_count": 3},
+      "H2": {"supporting_items": 1, "independent_sources": 1, "naive_source_count": 1},
+      "H3": {"supporting_items": 0, "independent_sources": 0, "naive_source_count": 0, "expected_r4": true}
+    }
+  },
+  "incomplete_source": {
+    "file": "network_proxy.csv",
+    "truth": "Records 09:15-09:45 UTC missing; NW-03 has no timestamp."
+  }
+}

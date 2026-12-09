@@ -1,0 +1,58 @@
+[project]
+name = "dcris-backend"
+version = "0.1.0"
+description = "DCRIS - Digital Evidence Contradiction, Reliability & Investigation Reasoning System (API)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi~=0.165.0",
+    "uvicorn[standard]~=0.54.0",
+    "pydantic~=2.14",
+    "pydantic-settings~=2.16",
+    "sqlalchemy~=2.1.9",
+    "alembic~=1.20",
+    "psycopg[binary]~=3.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest~=9.2",
+    "pytest-cov~=7.1",
+    "httpx2~=2.16",  # required by starlette's TestClient (replaces httpx)
+    "ruff~=0.17.6",
+    "mypy~=2.4",
+]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires a running PostgreSQL instance (DCRIS_TEST_DATABASE_URL)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is expected in tests
+# HTML report template: long markup strings are clearer unwrapped.
+"app/reports/html_report.py" = ["E501"]
+"app/evaluation.py" = ["E501"]  # markdown report template
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["app"]
